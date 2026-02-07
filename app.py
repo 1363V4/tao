@@ -43,7 +43,7 @@ We'll start by writing an HTML page.
 Wild, I know.
 '''
 
-from stario.html import Html, Head, Meta, Title, Link, Script, Body, H1, P, Div, A
+from stario.html import Html, Head, Meta, Title, Link, Script, Style, Body, H1, P, Div, A
 
 from stario.http import asset
 
@@ -51,6 +51,15 @@ from stario.datastar import data
 
 
 async def make_html_page(state):
+    reps = int(state['reps'])
+    custom_css = f'''
+:root {{
+    --light: {reps / 100}
+}}
+::view-transition-group(*) {{
+	animation-duration: {2 - 2 * reps / 100}s;
+}}
+    '''
     return Html(
         {'lang': "en"},
         Head(
@@ -70,10 +79,14 @@ async def make_html_page(state):
             Script({
                 'type': "module",
                 'src': f"/static/{asset('js/datastar.js')}"
-            })
+            }),
+            Style(
+                custom_css
+            )
         ),
         Body(
             {'class': "gc"},
+            # {"style": {"--light": state['reps'] / 100}},
             Div(
                 {'id': "container"},
                 H1(state["title"]),
@@ -83,7 +96,7 @@ async def make_html_page(state):
                     A(
                         {'href': state.get("previous")},
                         "⬅️",
-                    ) if state.get("previous") else None,
+                    ) if state.get("previous") else P(),
                     A(
                         {'href': state.get("next")},
                         "➡️",
@@ -92,13 +105,14 @@ async def make_html_page(state):
                 P(
                     {'class': "view-text"},
                     "All-time views: ",
-                    state["all_views"]
+                    state["reps"]
                 ),
-                P(
-                    {'class': "view-text"},
-                    data.on("offline", "console.log('ok'); el.innerHTML = 'uh'", window=True),
-                    "Currently on this page: ",
-                    state["current_views"]),
+                # P(
+                #     {'class': "view-text"},
+                #     data.on("offline", "console.log('ok'); el.innerHTML = 'uh'", window=True),
+                #     "Currently on this page: ",
+                #     state["current_views"]
+                # ),
             )
         )
     )
@@ -113,17 +127,23 @@ async def home(c: Context, w: Writer):
     json_database_path = Path(__file__).parent / "data.json" 
     json_database = json.loads(json_database_path.read_text())
 
+    reps = c.req.cookies.get('reps', 0)
+
     match c.req.tail:
         case "":
             state = json_database["state"]
-            html_response = await make_html_page(state)
         case tail if tail in json_database:
+            if tail == "state":
+                reps = min(int(reps) + 10, 100)
             state = json_database[tail]
-            html_response = await make_html_page(state)
         case _:
             html_response = "404 not found (your fault, this dog can fetch)"
             w.html(html_response)
             return
+    
+    state['reps'] = reps
+    html_response = await make_html_page(state)
+    w.cookie("reps", reps, httponly=True, secure=True)
     w.html(html_response)
 
 # APP

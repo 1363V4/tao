@@ -131,7 +131,7 @@ wheels = [
 
 [[package]]
 name = "stario"
-version = "2.0.5"
+version = "2.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiofiles" },
@@ -141,9 +141,9 @@ dependencies = [
     { name = "rich" },
     { name = "xxhash" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/51/f4/1794ebabdfde2e7be20e70ee2e224f3acdd4d4ddb2430043104053dd3d14/stario-2.0.5.tar.gz", hash = "sha256:44278e6f31390b31801fef28a9470d7746ab525974cc2b7e8799b20c6010ed24", size = 101918, upload-time = "2026-01-24T18:46:56.39Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/3b/4e/946fa082293923e60db4e5bd07954560c8dcaf8544a0c98e6d310c34490c/stario-2.1.0.tar.gz", hash = "sha256:c552ec3ab3531ef1b50e3eaa87c6fabbbc8aa7030260c23e13d63f2e85fbe75c", size = 103715, upload-time = "2026-02-03T16:55:16.538Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4a/37/5390253d8fab5a903db043ff7235f033a9ba2f282b80f7f347bca5f9a6b8/stario-2.0.5-py3-none-any.whl", hash = "sha256:3e3ffd1ab7187629d4b9c59daae0dca543f0d8a52aff6f206fc3a83ef8666ba9", size = 117828, upload-time = "2026-01-24T18:46:57.889Z" },
+    { url = "https://files.pythonhosted.org/packages/f5/42/0fb7b80ed119bcfeaa2fac5900f5351688bad71423846dc94cbe912673b6/stario-2.1.0-py3-none-any.whl", hash = "sha256:b59e8ad95352c770ceca370bb0ff6261987e8c62d1d3b92687bbf3f1ff0ec005", size = 119789, upload-time = "2026-02-03T16:55:14.873Z" },
 ]
 
 [[package]]
@@ -157,7 +157,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "stario", specifier = ">=2.0.5" },
+    { name = "stario", specifier = ">=2.1.0" },
     { name = "watchfiles", specifier = ">=1.1.1" },
 ]
 

@@ -43,7 +43,12 @@ body {
         text-decoration: none;
     }
     /* let's remove the ugly emoji colors though */
-    mix-blend-mode: luminosity;
+    a {
+        mix-blend-mode: luminosity;
+        &:hover {
+            mix-blend-mode: normal;
+        }
+    }
 }
 
 /* bigger! */
@@ -51,6 +56,7 @@ body {
 h1 {
     font-size: 5rem;
     line-height: 5rem;
+    font-weight: bold;
 }
 
 /* smaller! */
@@ -58,4 +64,42 @@ h1 {
 .view-text {
     font-size: .8rem;
     line-height: .8rem;
+}
+
+
+@view-transition {
+    navigation: auto;
+}
+
+@keyframes going-in {
+	from {
+        filter: blur(50px);
+        opacity: 0;
+	}
+	to {
+        filter: blur(0);
+        opacity: 1;
+	}
+}
+@keyframes going-out {
+    from {
+        filter: blur(0);
+        opacity: 1;
+    }
+    to {
+        filter: blur(50px);
+        opacity: 0;
+	}
+}
+
+::view-transition-old(root) {
+    animation-name: going-out;
+}
+::view-transition-new(root) {
+    animation-name: going-in;
+}
+
+::view-transition-group(*) {
+	animation-duration: .3s;
+	animation-timing-function: cubic-bezier(0,.5,1,.5);
 }
