@@ -1,3 +1,6 @@
+/* our good old CSS helper, gold.css */
+/*  */
+
 @import url('gold.css');
 
 /* the trick of it */
@@ -9,7 +12,7 @@
 }
 
 /* for the body, a nice modern font with good reading space */
-/* 2 and 3 are values that go well together */
+/* remember: 2 and 3 are values that go well together */
 
 body {
     font-family: Avenir, Montserrat, Corbel, 'URW Gothic', source-sans-pro, sans-serif;
@@ -17,18 +20,22 @@ body {
     font-size: 2rem;
     line-height: 3rem;
     text-align: center;
+    /* the color trick */
     color: hsl(0, 0%, calc(100% - var(--lightness))); 
     background: hsl(0, 0%, calc(var(--lightness)));
+    /* and we cover the screen */
     min-height: 100dvb;
 }
 
-/* our first element of structure */
+/* our first element of structure for the h1 and the text */
+/* always start with a nice grid */
 
 #container {
     max-width: 1000px;
-    margin: 10px;
     display: grid;
     gap: 2rem;
+    /* some margin for our mobile friends */
+    margin: 10px;
 }
 
 /* another one for the arrows */
@@ -38,13 +45,13 @@ body {
     grid-template-columns: 1fr 1fr;
     /* in 2026, links are emojis */
     /* no decoration, mind empty */
-    
     a {
         text-decoration: none;
     }
     /* let's remove the ugly emoji colors though */
     a {
         mix-blend-mode: luminosity;
+        /* and remove it for hover indication */
         &:hover {
             mix-blend-mode: normal;
         }
@@ -66,10 +73,14 @@ h1 {
     line-height: .8rem;
 }
 
+/* and now the blur trick */
+/* navigation auto will trigger a VT on every click */
 
 @view-transition {
     navigation: auto;
 }
+
+/* going in by unblurring */
 
 @keyframes going-in {
 	from {
@@ -81,6 +92,9 @@ h1 {
         opacity: 1;
 	}
 }
+
+/* going out by blurring */
+
 @keyframes going-out {
     from {
         filter: blur(0);
@@ -92,6 +106,8 @@ h1 {
 	}
 }
 
+/* assign them to old content and new content */
+
 ::view-transition-old(root) {
     animation-name: going-out;
 }
@@ -99,7 +115,11 @@ h1 {
     animation-name: going-in;
 }
 
+/* and some timing functions */
+
 ::view-transition-group(*) {
-	animation-duration: .3s;
+	animation-duration: 2s;
 	animation-timing-function: cubic-bezier(0,.5,1,.5);
 }
+
+/* and that's it, nice and clean */
