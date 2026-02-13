@@ -64,6 +64,7 @@ async def make_html_page(state):
     Why not?
     We can morph the whole HTML after all :)
     '''
+
     reps = int(state['reps'])
     custom_css = f'''
 :root {{
@@ -73,6 +74,24 @@ async def make_html_page(state):
 	animation-duration: {2 - 2 * reps / 100}s;
 }}
     '''
+
+    '''
+    Nice. Now we do keyboard navigation.
+    Based on state, we're gonna output different controls.
+    True hypermedia baby!
+    '''
+
+    match (state.get("previous"), state.get("next")):
+        case (None, None): # shouldn't happen but we cover all 4 cases
+            arrow_navigation = "null"
+        case (None, _): # page after
+            arrow_navigation = f"evt.key == 'ArrowRight' ? window.location = '{state['next']}' : null"
+        case (_, None): # page before
+            arrow_navigation = f"evt.key == 'ArrowLeft' ? window.location = '{state['previous']}' : null"
+        case (_, _): # page after and before
+            arrow_navigation = f"evt.key == 'ArrowLeft' ? window.location = '{state['previous']}' : evt.key == 'ArrowRight' ? window.location = '{state['next']}' : null"
+    if reps == 100: # once enlightened, remove controls
+        arrow_navigation = "null"
 
     '''
     Let's go, good ol' HTML
@@ -99,10 +118,10 @@ async def make_html_page(state):
             }),
             Script({
                 'type': "module",
-                'src': f"/static/{asset('js/datastar.js')}"
+                'src': f"/static/{asset('js/datastar.js')}" # included with stario
             }),
             Style(
-                custom_css
+                custom_css # that we prepared before
             )
         ),
         # That was the head part, very easy
@@ -123,9 +142,9 @@ async def make_html_page(state):
                         "➡️",
                     ) if state.get("next") else None, # None or "" will not get rendered by Stario. Practical!
                 ),
-                # Here, I wanted to have real-time views.
+                # Initially, I wanted to have real-time views.
                 # Very easy to do!
-                # But I wanted my example very simple
+                # But I wanted my example very simple so I removed it
                 # Let's say it's left as an exercise to the reader ;)
                 #
                 # P(
