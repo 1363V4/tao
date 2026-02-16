@@ -127,6 +127,7 @@ async def make_html_page(state):
         # That was the head part, very easy
         Body(
             {'class': "gc"}, # using 'gc' from our utility CSS gold.css
+            data.on("keydown", arrow_navigation, window=True, throttle="1s"),
             Div(
                 {'id': "container"},
                 H1(state["title"]), # we get the state, we put it here

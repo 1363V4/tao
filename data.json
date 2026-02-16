@@ -11,7 +11,7 @@
         "content": "The default configuration options are the recommended settings for the majority of applications. Start with the defaults, and before you ever get tempted to change them, stop and ask yourself, well... how did I get here?",
         "all_views": 6,
         "current_views": 7,
-        "previous": "/",
+        "previous": "/state",
         "next": "/patch"
     },
     "patch": {

@@ -49,10 +49,10 @@ body {
     }
     /* let's remove the ugly emoji colors though */
     a {
-        mix-blend-mode: luminosity;
+        filter: grayscale(1);
         /* and remove it for hover indication */
         &:hover {
-            mix-blend-mode: normal;
+            filter: grayscale(0);
         }
     }
 }
